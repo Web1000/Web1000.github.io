@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tony Wang · Projects</title>
+<meta name="description" content="Tony Wang builds hardware, software and the AI in between. Every project on this page is playable.">
+<meta name="theme-color" content="#fbfbf9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161616'/%3E%3Cpath d='M8 10h16M16 10v13' stroke='%23fbfbf9' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='23' r='3' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Back to top"><span class="via"></span>tony.wang</a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#contact">Contact</a>
+    <button class="palette-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><kbd>/</kbd><span>Jump</span></button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <h1>
+      <span class="name">Tony Wang</span>
+      <span class="sub">builds <em class="swap" aria-live="off">circuit boards</em><br>and the software that talks to them.</span>
+    </h1>
+    <p class="lede">From KiCad schematics to LangGraph agents: a macropad, a translator, a geography game, AI tools and data pipelines. <strong>You don't have to read about them. Every card below has a demo you can try.</strong></p>
+
+    <div class="hero-row">
+      <a class="btn primary" href="#work">Try the projects <span aria-hidden="true">↓</span></a>
+      <a class="btn ghost" href="https://github.com/Web1000" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+
+    <div class="knob-wrap">
+      <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Accent colour encoder" aria-valuemin="0" aria-valuemax="359" aria-valuenow="168" aria-valuetext="hue 168">
+        <div class="knob-ticks"></div>
+        <div class="knob-cap"><span class="knob-dot"></span></div>
+      </div>
+      <p class="knob-label mono">EC11 encoder<br><span>drag, scroll or use arrow keys to recolour the site</span></p>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker" aria-label="Highlights">
+    <div class="ticker-track">
+      <span>1st place · Inspirit AI showcase, 300+ attendees</span><span>60 s → under 20 s with an 8-worker pool</span><span>0 KiCad DRC errors</span><span>54 diagnostic translation cases</span><span>34 playable provinces</span><span>JamHacks 10</span><span>4,000+ song catalog</span>
+      <span aria-hidden="true">1st place · Inspirit AI showcase, 300+ attendees</span><span aria-hidden="true">60 s → under 20 s with an 8-worker pool</span><span aria-hidden="true">0 KiCad DRC errors</span><span aria-hidden="true">54 diagnostic translation cases</span><span aria-hidden="true">34 playable provinces</span><span aria-hidden="true">JamHacks 10</span><span aria-hidden="true">4,000+ song catalog</span>
+    </div>
+  </div>
+
+  <!-- ============ WORK ============ -->
+  <section id="work" class="work">
+    <div class="section-head reveal">
+      <p class="tag">Work</p>
+      <h2>Seven projects you can try</h2>
+      <p>Use the filter, or press <kbd>/</kbd> to jump straight to a project.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="chip on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="ai" aria-pressed="false">AI / ML</button>
+        <button type="button" class="chip" data-filter="hw" aria-pressed="false">Hardware</button>
+        <button type="button" class="chip" data-filter="app" aria-pressed="false">Apps &amp; games</button>
+        <button type="button" class="chip" data-filter="data" aria-pressed="false">Data</button>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <!-- Opportune -->
+      <article class="card wide reveal" id="opportune" data-tags="ai app">
+        <div class="card-copy">
+          <p class="tag">JamHacks 10 · team of 3</p>
+          <h3>Opportune</h3>
+          <p>An AI resume and opportunity matcher. Upload a résumé, get jobs and scholarships scored for fit, then generate a tailored résumé and cover letter as a LaTeX-compiled PDF, using free API tiers only.</p>
+          <p>I parallelized fit scoring across postings with an eight-worker thread pool, cutting measured response time from about <b>60 s</b> to <b>under 20 s</b>.</p>
+          <ul class="pills"><li>Flask</li><li>React</li><li>SQLAlchemy</li><li>Groq</li><li>Tectonic</li></ul>
+          <a class="more" href="https://github.com/Web1000/Opportune" target="_blank" rel="noopener">Source ↗</a>
+        </div>
+        <div class="demo" aria-labelledby="race-title">
+          <p class="demo-title mono" id="race-title">▶ Demo · scoring 16 postings</p>
+          <div class="race">
+            <div class="lane"><span class="lane-name mono">1 worker</span><div class="slots" data-workers="1"></div><span class="lane-time mono">0.0 s</span></div>
+            <div class="lane"><span class="lane-name mono">8 workers</span><div class="slots" data-workers="8"></div><span class="lane-time mono">0.0 s</span></div>
+          </div>
+          <button type="button" class="btn small" id="race-run">Run race</button>
+          <p class="fine">Simulated timings, scaled to the ~60 s and &lt;20 s measurements.</p>
+        </div>
+      </article>
+
+      <!-- Hanzi Lens -->
+      <article class="card reveal" id="hanzi-lens" data-tags="ai app">
+        <div class="card-copy">
+          <p class="tag">Windows · Electron</p>
+          <h3>Hanzi Lens</h3>
+          <p>Highlight Chinese text in any Windows app and press <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd> for pinyin and definitions. It uses screen OCR with Tesseract and offline OPUS-MT sentence translation, which I chose after comparing three engines on 54 diagnostic cases.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Demo · tap a word, or highlight one and press Ctrl+Shift+D</p>
+          <p class="hanzi" lang="zh-Hans">
+            <span class="hz" tabindex="0" role="button">你好</span>，我在<span class="hz" tabindex="0" role="button">学习</span><span class="hz" tabindex="0" role="button">中文</span>和<span class="hz" tabindex="0" role="button">地理</span>，也喜欢<span class="hz" tabindex="0" role="button">音乐</span>。
+          </p>
+          <div class="hz-pop" id="hz-pop" role="status" aria-live="polite" hidden></div>
+          <figure class="shot"><img src="assets/hanzi-lens.webp" alt="Hanzi Lens popup showing 学习, xué xí, to learn; to study" width="660" height="345" loading="lazy"><figcaption class="mono">The real popup on Windows</figcaption></figure>
+        </div>
+        <ul class="pills"><li>Electron</li><li>Tesseract</li><li>OPUS-MT</li><li>CC-CEDICT</li></ul>
+        <a class="more" href="https://github.com/Web1000/Translate" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <!-- Hackpad -->
+      <article class="card reveal" id="hackpad" data-tags="hw">
+        <div class="card-copy">
+          <p class="tag">KiCad · Fusion 360 · KMK</p>
+          <h3>Hackpad</h3>
+          <p>A two-key media and osu! macropad: a Seeed XIAO RP2040, two Cherry MX switches and two EC11 encoders. I designed the schematic, PCB (0 DRC errors) and enclosure, and wrote the CircuitPython firmware. The knob at the top of this page is a nod to it.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Demo · the keys send ← and →</p>
+          <div class="pad-view">
+            <img id="pad-img" src="assets/hackpad.webp" alt="Fusion 360 render of the macropad" width="550" height="466" loading="lazy">
+          </div>
+          <div class="keys">
+            <button type="button" class="key" data-dir="-1" aria-label="Previous image">←</button>
+            <span class="pad-cap mono" id="pad-cap">Assembly render</span>
+            <button type="button" class="key" data-dir="1" aria-label="Next image">→</button>
+          </div>
+        </div>
+        <ul class="pills"><li>RP2040</li><li>KiCad</li><li>CircuitPython</li></ul>
+        <a class="more" href="https://github.com/Web1000/Hackpad" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <!-- Song Recommender -->
+      <article class="card reveal" id="songs" data-tags="ai data">
+        <div class="card-copy">
+          <p class="tag">Inspirit AI · 1st place</p>
+          <h3>Song Recommender</h3>
+          <p>Pick a song, get the five most similar tracks by title, artist and audio features. Our four-person team built it with pandas and scikit-learn for 4,000+ songs and took first place in front of 300+ people.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Demo · the real cosine-similarity algorithm, running in your browser</p>
+          <label class="sel">Seed track
+            <select id="song-pick"></select>
+          </label>
+          <ol class="recs" id="recs"></ol>
+          <p class="fine">Uses the repo's seven fictional sample tracks.</p>
+        </div>
+        <ul class="pills"><li>Python</li><li>pandas</li><li>scikit-learn</li></ul>
+        <a class="more" href="https://github.com/Web1000/Song-Recommender" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <!-- PortfolioAI -->
+      <article class="card reveal" id="portfolio-ai" data-tags="ai data">
+        <div class="card-copy">
+          <p class="tag">Flask · LangGraph · Claude</p>
+          <h3>PortfolioAI</h3>
+          <p>A financial research workspace that pairs deterministic calculations with model-written review. It has value investing from aligned SEC filings, a technical-signal engine, and a routed market explainer. Every step is traced and exportable as JSON.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Demo · margin of safety on the fictional DEMO company</p>
+          <div class="mos">
+            <div class="mos-row"><span>Modeled value</span><b class="mono">$120.00</b></div>
+            <label class="mos-row" for="price"><span>Market price</span><b class="mono" id="price-out">$96.00</b></label>
+            <input type="range" id="price" min="60" max="160" step="1" value="96">
+            <div class="mos-gauge"><div class="mos-fill" id="mos-fill"></div></div>
+            <p class="mos-verdict mono" id="mos-out">20.0% margin of safety</p>
+          </div>
+          <p class="fine">Synthetic data, as in the app's offline demo. Not investment advice.</p>
+          <figure class="shot"><img src="assets/portfolio-ai.webp" alt="PortfolioAI dashboard with its three research modules" width="1200" height="675" loading="lazy"></figure>
+        </div>
+        <ul class="pills"><li>Python</li><li>LangGraph</li><li>SEC EDGAR</li></ul>
+        <a class="more" href="https://github.com/Web1000/Portfolio-AI" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <!-- Provincele -->
+      <article class="card reveal" id="provincele" data-tags="app">
+        <div class="card-copy">
+          <p class="tag">Browser game · no build step</p>
+          <h3>Provincele</h3>
+          <p>A daily China geography game with 34 province-level outlines. You get six guesses with distance and direction hints, then up to twelve bonus rounds: flags, capitals, landmarks, GDP, languages and more.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Next daily puzzle in</p>
+          <p class="countdown mono" id="countdown">--:--:--</p>
+          <figure class="shot"><img src="assets/provincele.webp" alt="Provincele daily puzzle with a mystery outline and guess field" width="971" height="541" loading="lazy"></figure>
+        </div>
+        <ul class="pills"><li>JavaScript</li><li>GeoJSON</li><li>Local storage</li></ul>
+        <a class="more" href="https://github.com/Web1000/provincele" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+      <!-- Strava -->
+      <article class="card reveal" id="strava" data-tags="data">
+        <div class="card-copy">
+          <p class="tag">ETL · PostgreSQL</p>
+          <h3>Strava Activity Warehouse</h3>
+          <p>An ETL for Strava exports. It cleans mixed units, drops GPS outliers with activity-specific rules, and loads a star schema in PostgreSQL. Re-running it is safe because rows are upserted, never duplicated.</p>
+        </div>
+        <div class="demo">
+          <p class="demo-title mono">▶ Demo · run the load as many times as you like</p>
+          <div class="etl">
+            <div class="etl-stat"><span class="mono">fact_activities</span><b class="mono" id="etl-rows">0</b><span>rows</span></div>
+            <div class="etl-stat"><span class="mono">runs</span><b class="mono" id="etl-runs">0</b><span>loads</span></div>
+          </div>
+          <button type="button" class="btn small" id="etl-run">python main.py --csv activities.csv</button>
+          <p class="fine" id="etl-note" aria-live="polite">The row count stays the same however many times you load.</p>
+          <figure class="shot"><img src="assets/strava.webp" alt="Dashboard charts generated from the synthetic Strava sample" width="1200" height="873" loading="lazy"></figure>
+        </div>
+        <ul class="pills"><li>Python</li><li>PostgreSQL</li><li>pytest</li></ul>
+        <a class="more" href="https://github.com/Web1000/strava-bi-dashboard" target="_blank" rel="noopener">Source ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section id="stack" class="stack">
+    <div class="section-head reveal">
+      <p class="tag">Stack</p>
+      <h2>Tools I use</h2>
+      <p>Hover over a layer to see which projects use it.</p>
+    </div>
+    <div class="layers reveal">
+      <div class="layer" data-proj="Hackpad"><span class="mono">L1 · Silicon</span><p>RP2040 · KiCad · Fusion 360 · CircuitPython / KMK</p></div>
+      <div class="layer" data-proj="PortfolioAI · Opportune · Song Recommender · Hanzi Lens"><span class="mono">L2 · Models</span><p>LangGraph · Claude · Groq · scikit-learn · OPUS-MT · Tesseract OCR</p></div>
+      <div class="layer" data-proj="PortfolioAI · Opportune · Strava Warehouse"><span class="mono">L3 · Backend &amp; data</span><p>Python · Flask · SQLAlchemy · PostgreSQL · pandas · pytest</p></div>
+      <div class="layer" data-proj="Hanzi Lens · Provincele · Opportune"><span class="mono">L4 · Interface</span><p>JavaScript · React · Electron · HTML/CSS · Canvas</p></div>
+      <p class="layer-hint mono" id="layer-hint" aria-live="polite">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="contact reveal">
+    <p class="tag">Contact</p>
+    <h2>Let's build something.</h2>
+    <p>The fastest way to reach me or see what I'm working on is GitHub.</p>
+    <a class="btn primary big" href="https://github.com/Web1000" target="_blank" rel="noopener">github.com/Web1000 ↗</a>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© <span id="year">2026</span> Tony Wang</span>
+  <span>Hand-built with no frameworks. Press <kbd>/</kbd> to jump.</span>
+</footer>
+
+<!-- Command palette -->
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Jump to" hidden>
+  <div class="palette-box">
+    <input id="palette-input" type="text" placeholder="Jump to a project or section…" autocomplete="off" aria-label="Search">
+    <ul id="palette-list" role="listbox"></ul>
+    <p class="mono fine">↑↓ to move · Enter to jump · Esc to close</p>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
